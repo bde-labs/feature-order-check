@@ -1,0 +1,7 @@
+{
+  "name": "cycle sample",
+  "image": "example.invalid/base:1",
+  "features": {
+    "./ca": {}
+  }
+}
