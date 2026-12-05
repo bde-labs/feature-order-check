@@ -1,0 +1,6 @@
+{
+  "name": "lookalike key sample",
+  "image": "example.invalid/base:1",
+  "features": {"./fa": {}, "./fb": {}, "./fc": {}},
+  "overrideFeatureInstallОrder": ["./fc", "./fb", "./fa"]
+}

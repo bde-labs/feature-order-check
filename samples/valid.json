@@ -1,0 +1,11 @@
+// Made-up dev container with three local Features.
+{
+  "name": "valid sample",
+  "image": "example.invalid/base:1",
+  "features": {
+    "./fa": {},
+    "./fb": {},
+    "./fc": {}, /* trailing comma below is allowed */
+    "example.invalid/features/tool:1": {},
+  },
+}
