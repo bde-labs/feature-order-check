@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "feature-order-check"
+version = "0.1.0"
+description = "Predict local Dev Container Feature install rounds without running a build."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["devcontainer", "features", "install-order", "cli", "offline"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+feature-order-check = "feature_order_check.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/feature-order-check"
+Repository = "https://github.com/bde-labs/feature-order-check"
+Issues = "https://github.com/bde-labs/feature-order-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["feature_order_check*"]

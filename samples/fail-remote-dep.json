@@ -1,0 +1,7 @@
+{
+  "name": "remote dependency sample",
+  "image": "example.invalid/base:1",
+  "features": {
+    "./rd": {}
+  }
+}
