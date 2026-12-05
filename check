@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t .
+for sample in valid fail-lookalike fail-cycle fail-remote-dep bad-jsonc missing-feature; do
+  case "$sample" in
+    valid) expected=0 ;;
+    fail-*) expected=1 ;;
+    *) expected=2 ;;
+  esac
+  actual=0
+  python3 -B -m feature_order_check "samples/$sample.json" >/dev/null 2>&1 || actual=$?
+  if [[ "$actual" != "$expected" ]]; then
+    printf '%s: expected %s, got %s\n' "$sample" "$expected" "$actual" >&2
+    exit 1
+  fi
+done
